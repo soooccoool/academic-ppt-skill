@@ -19,7 +19,8 @@
       "enum": [
         "ink",
         "scholar",
-        "warm"
+        "warm",
+        "oriental"
       ]
     },
     "font": {
@@ -77,7 +78,8 @@
               "evidence",
               "narrative",
               "composite",
-              "tree"
+              "tree",
+              "gallery"
             ]
           },
           "relation": {
@@ -148,6 +150,23 @@
                 },
                 "source": {
                   "type": "string"
+                },
+                "material": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "caption"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "caption": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
                 }
               }
             }
@@ -261,9 +280,45 @@
             "type": "number",
             "minimum": 16,
             "maximum": 24
+          },
+          "treatment": {
+            "enum": [
+              "band",
+              "open",
+              "rule"
+            ]
+          },
+          "density": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "visual_intent": {
+            "type": "object",
+            "description": "任务、表达、布局意图与理由；不自动执行"
+          },
+          "material_side": {
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "emphasis": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
           }
         }
       }
+    },
+    "design_contract": {
+      "type": "object",
+      "description": "全局主题与字体/颜色角色、风格约定；记录，不自动转换为引擎参数"
     }
   },
   "allOf": [

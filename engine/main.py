@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Small native PowerPoint baseline. Source wording is supplied by the plan, never invented."""
-import argparse, copy, json, math, os, re, shutil, subprocess, sys, tempfile, hashlib
+import argparse, copy, json, math, os, re, shutil, subprocess, sys, tempfile, hashlib, io
 from pathlib import Path
 from functools import lru_cache
 from pptx import Presentation
@@ -18,10 +18,10 @@ EMU=914400
 THEMES={
  'ink':dict(bg='FAF9F6',ink='263238',main='35565B',soft='E7EEEB',line='BAC9C5',accent='E6D8C4',muted='4F5C5E'),
  'scholar':dict(bg='FFFFFF',ink='242D35',main='304D69',soft='E9EFF5',line='BAC9D6',accent='EAE0CB',muted='53626E'),
+ 'oriental':dict(bg='F8F6EE',ink='252D28',main='315947',soft='E3E9DD',line='B9C8B7',accent='9B4635',muted='536358'),
  'warm':dict(bg='FDFBF8',ink='312D2A',main='824D49',soft='F2E8E4',line='D5C3BA',accent='E9DEC5',muted='675E58')}
-LAYOUTS={'title','hierarchy','tree','columns','sequence','timeline','comparison','evidence','narrative','composite'}
+LAYOUTS={'title','hierarchy','tree','columns','sequence','timeline','comparison','evidence','narrative','composite','gallery'}
 DEFAULT_FONT='Microsoft YaHei' if sys.platform=='win32' else 'Noto Sans CJK SC'
-# Windows has no fontconfig; map common family names to installed system font files.
 WIN_FONTS={
  'microsoft yahei':('msyh.ttc','msyhbd.ttc'),'微软雅黑':('msyh.ttc','msyhbd.ttc'),
  'simsun':('simsun.ttc','simsun.ttc'),'宋体':('simsun.ttc','simsun.ttc'),
@@ -90,6 +90,11 @@ def wrap(s,w,pt,family,bold=False):
     else:out.append(line);line=t
    else:line+=t
   out.append(line)
+ # For short Chinese final lines, prefer a semantic punctuation break if available.
+ if len(out)>1 and 0<len(out[-1])<=3 and len(out[-2])>12:
+  prev=out[-2]; candidates=[i+1 for i,c in enumerate(prev) if c in '，。；：、）' and 4<=len(prev)-i-1<=12]
+  if candidates:
+   k=candidates[-1];out[-2:]=[prev[:k],prev[k:]+out[-1]]
  return out
 
 def measure(text,w,pt,family,bold=False):
@@ -99,7 +104,7 @@ class Canvas:
  def __init__(self,prs,theme,font,body):
   self.prs=prs;self.t=theme;self.font=font;self.body=body;self.boxes=[];self.slide=None
  def start(self,p):
-  self.slide=self.prs.slides.add_slide(self.prs.slide_layouts[6]);self.boxes=[];self.p=p
+  self.slide=self.prs.slides.add_slide(self.prs.slide_layouts[6]);self.boxes=[];self.p=p;self.treatment=p.get('treatment','band')
   fill=self.slide.background.fill;fill.solid();fill.fore_color.rgb=color(self.t['bg'])
   if p.get('notes'): self.slide.notes_slide.notes_text_frame.text=p['notes']
   return self.slide
@@ -113,23 +118,40 @@ class Canvas:
  def line(self,x,y,X,Y,c=None,pt=.8,name='rule'):
   sh=self.slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT,inch(x),inch(y),inch(X),inch(Y));sh.name=name;flat(sh);sh.line.color.rgb=color(c or self.t['line']);sh.line.width=Pt(pt);return sh
  def text(self,s,x,y,w,h=None,pt=None,bold=False,c=None,align='left',name='text'):
-  pt=pt or self.body; lines,need=measure(s,w,pt,self.font,bold)
+  pt=pt or self.body; lines,need=measure(s,w,pt,self.font,bold or (any(k in name for k in ('.body.','.claim.','.item.','.example.')) and any(x in s for x in self.p.get('emphasis',[]))))
   h=h if h is not None else need
   if need>h+.012:raise FitError(f'{self.p["id"]}/{name}: {need:.2f} in > {h:.2f} in at {pt}pt: {str(s)[:55]}')
   if x<-.001 or y<-.001 or x+w>W+.001 or y+h>H+.001:raise FitError(f'{self.p["id"]}/{name}: out of canvas')
   sh=self.slide.shapes.add_textbox(inch(x),inch(y),inch(w),inch(h));sh.name=name
   tf=sh.text_frame;tf.clear();tf.margin_left=tf.margin_right=tf.margin_top=tf.margin_bottom=0;tf.word_wrap=False;tf.auto_size=MSO_AUTO_SIZE.NONE;tf.vertical_anchor=MSO_ANCHOR.TOP
   p=tf.paragraphs[0];p.alignment={'left':PP_ALIGN.LEFT,'center':PP_ALIGN.CENTER,'right':PP_ALIGN.RIGHT}[align];p.space_before=Pt(0);p.space_after=Pt(0);p.line_spacing=Pt(pt*1.25)
+  # Match exact source phrases across wrapped lines; emphasize in-place, never add duplicate text.
+  flattext=''.join(lines); ranges=[]
+  if any(k in name for k in ('.body.','.claim.','.item.','.example.')) or name in ('lead','takeaway'):
+   for phrase in self.p.get('emphasis',[]):
+    phrase=phrase.replace('\n','')
+    if phrase:
+     ranges.extend((m.start(),m.end()) for m in re.finditer(re.escape(phrase),flattext))
+  cursor=0
   for i,l in enumerate(lines):
    if i:p.add_line_break()
-   r=p.add_run();r.text=l;r.font.name=self.font;r.font.size=Pt(pt);r.font.bold=bold;r.font.color.rgb=color(c or self.t['ink'])
-   rp=r._r.get_or_add_rPr();ea=OxmlElement('a:ea');ea.set('typeface',self.font);rp.append(ea)
+   bounds=sorted({0,len(l)}|{max(0,min(len(l),v-cursor)) for a,b in ranges for v in (a,b)})
+   for a,b in zip(bounds,bounds[1:]):
+    if b==a:continue
+    highlighted=any(lo<=cursor+a<hi for lo,hi in ranges)
+    r=p.add_run();r.text=l[a:b];r.font.name=self.font;r.font.size=Pt(pt);r.font.bold=bold or highlighted;r.font.color.rgb=color(self.t['main'] if highlighted else c or self.t['ink'])
+    rp=r._r.get_or_add_rPr();ea=OxmlElement('a:ea');ea.set('typeface',self.font);rp.append(ea)
+   cursor+=len(l)
   self.boxes.append(dict(name=name,x=x,y=y,w=w,h=h,text=s,pt=pt));return h
  def img(self,path,x,y,w,h,name='material'):
   if not Path(path).is_file():raise ValueError(f'material missing: {path}')
-  with Image.open(path) as im: iw,ih=im.size
+  # Actual format may differ from extension (e.g. user-provided WebP named .jpg).
+  with Image.open(path) as im:
+   iw,ih=im.size;source=str(path)
+   if im.format not in ('BMP','GIF','JPEG','PNG','TIFF','WMF'):
+    source=io.BytesIO();im.convert('RGBA' if 'A' in im.getbands() else 'RGB').save(source,format='PNG');source.seek(0)
   sc=min(w/iw,h/ih);nw,nh=iw*sc,ih*sc
-  sh=self.slide.shapes.add_picture(str(path),inch(x+(w-nw)/2),inch(y+(h-nh)/2),inch(nw),inch(nh));sh.name=name;return sh
+  sh=self.slide.shapes.add_picture(source,inch(x+(w-nw)/2),inch(y+(h-nh)/2),inch(nw),inch(nh));sh.name=name;return sh
  def header(self,p):
   y=.47
   if p.get('chapter'):
@@ -160,7 +182,7 @@ class Canvas:
   if s.get('source'):parts.append(('source',s['source'],12,False,self.t['muted'],.03))
   return parts
  def sectionheight(self,s,w,pt=None,heading=True):
-  return sum(measure(a[1],w,a[2],self.font,a[3])[1]+a[5] for a in self.sectionparts(s,pt,heading))
+  return sum(measure(a[1],w,a[2],self.font,a[3] or (a[0] in ('body','claim','item','example') and any(x in a[1] for x in self.p.get('emphasis',[]))))[1]+a[5] for a in self.sectionparts(s,pt,heading))
  def section(self,s,x,y,w,h,pt=None,heading=True,prefix='section'):
   need=self.sectionheight(s,w,pt,heading)
   if need>h+.01:raise FitError(f'{self.p["id"]}/{s["heading"]}: {need:.2f} > {h:.2f} in; change layout or split (no truncation)')
@@ -182,7 +204,8 @@ class Canvas:
   for i,(s,need) in enumerate(zip(sections,needs)):
    rh=need+extra
    if mode=='hierarchy':
-    self.rect(x,y,labelw,rh,self.t['soft'],name=f'section.{i}.region')
+    if self.treatment=='band': self.rect(x,y,labelw,rh,self.t['soft'],name=f'section.{i}.region')
+    elif self.treatment=='rule': self.line(x,y,x,y+rh,self.t['main'],1.1,name=f'section.{i}.rule')
     _,th=measure(s['heading'],labelw-.24,22,self.font,True)
     self.text(s['heading'],x+.12,y+(rh-th)/2,labelw-.24,th,pt=22,bold=True,c=self.t['main'],name=f'section.{i}.heading')
    elif mode=='sequence':
@@ -191,7 +214,7 @@ class Canvas:
     self.text(s['heading'],x+.69,y+.035,labelw-.71,pt=20,bold=True,c=self.t['main'],name=f'section.{i}.heading')
    self.section(s,x+labelw+labelgap,y+.035,right,rh-.035,heading=not bool(labelw),prefix=f'section.{i}')
    y+=rh+g
-   if i<n-1:self.line(x+(labelw+labelgap if mode=='hierarchy' else 0),y-g/2,x+w,y-g/2,name=f'divider.{i}')
+   if i<n-1 and self.treatment!='open':self.line(x+(labelw+labelgap if mode=='hierarchy' else 0),y-g/2,x+w,y-g/2,name=f'divider.{i}')
  def tree(self,p,sections,x,y,w,h):
   rootw=1.63;branchw=1.85;lane=.57;gap=.24;dx=rootw+lane+branchw+gap;right=w-dx
   n=len(sections);needs=[max(self.sectionheight(s,right,heading=False),measure(s['heading'],branchw-.22,21,self.font,True)[1]+.20) for s in sections]
@@ -227,9 +250,10 @@ class Canvas:
   for i,(s,cw) in enumerate(zip(sections,widths)):
    if timeline:
     dot=self.slide.shapes.add_shape(MSO_SHAPE.OVAL,inch(x+cw/2-.055),inch(y-.305),inch(.11),inch(.11));dot.fill.solid();dot.fill.fore_color.rgb=color(self.t['main']);dot.line.fill.background();dot.name=f'node.{i}';flat(dot)
-   self.rect(x,y,cw,.07,self.t['main'],name=f'accent.{i}')
+   if self.treatment=='band': self.rect(x,y,cw,.07,self.t['main'],name=f'accent.{i}')
+   elif self.treatment=='rule': self.line(x,y,x+cw,y,self.t['main'],1.1,name=f'accent.{i}')
    self.section(s,x+.10,y+.20,cw-.22,h-.20,prefix=f'section.{i}')
-   if i<n-1:self.line(x+cw+gap/2,y+.22,x+cw+gap/2,y+min(h-.10,cost(widths)+.22))
+   if i<n-1 and self.treatment!='open':self.line(x+cw+gap/2,y+.22,x+cw+gap/2,y+min(h-.10,cost(widths)+.22))
    x+=cw+gap
  def comparison(self,p,x,y,w,h):
   table=p['table'];headers=table['headers'];rows=table['rows'];n=len(headers)
@@ -245,6 +269,29 @@ class Canvas:
     self.text(t,xx+.125,y+.105,c-.25,rh[i]-.20,pt=self.body,bold=(i==0 or j==0),c='FFFFFF' if i==0 else self.t['main'] if j==0 else self.t['ink'],name=f'cell.{i}.{j}')
     xx+=c
    y+=rh[i]
+ def gallery(self,p,sections,x,y,w,h,planpath):
+  # Group each title, evidence image/caption and its own full prose. Header reserves real synthesis.
+  n=len(sections);gap=.30;cw=(w-gap*(n-1))/n
+  if not 2<=n<=4 or cw<2.5:raise FitError(f'{p["id"]}: gallery requires 2–4 readable panels')
+  headers=[measure(s['heading'],cw-.16,self.body+4,self.font,True)[1] for s in sections]
+  hh=max(headers)+.16
+  captions=[measure(s['material']['caption'],cw-.18,14,self.font)[1]+.09 if s.get('material') else 0 for s in sections]
+  caph=max(captions)
+  bodyh=max(self.sectionheight(s,cw-.16,heading=False) for s in sections)
+  ih=min(2.15,h-hh-caph-bodyh-.34)
+  if ih<.85:raise FitError(f'{p["id"]}: gallery with evidence and complete prose does not fit, choose two panels or split')
+  for i,s in enumerate(sections):
+   xx=x+i*(cw+gap)
+   if self.treatment=='band':self.rect(xx,y,cw,.06,self.t['main'],name=f'gallery.{i}.accent')
+   elif self.treatment=='rule':self.line(xx,y,xx+cw,y,self.t['main'],1.1,name=f'gallery.{i}.rule')
+   self.text(s['heading'],xx+.08,y+.10,cw-.16,pt=self.body+4,bold=True,c=self.t['main'],name=f'section.{i}.heading')
+   if s.get('material'):
+    m=s['material'];self.img(asset(planpath,m['path']),xx+.08,y+hh,cw-.16,ih,name=f'gallery.{i}.material')
+    self.text(m['caption'],xx+.08,y+hh+ih+.06,cw-.18,pt=14,c=self.t['muted'],name=f'gallery.{i}.caption')
+   # For a text-only panel, do not reserve a meaningless image slot.
+   sy=y+hh+ih+caph+.22 if s.get('material') else y+hh+.08
+   self.section(s,xx+.08,sy,cw-.16,y+h-sy,heading=False,prefix=f'section.{i}')
+   if i<n-1 and self.treatment!='open':self.line(xx+cw+gap/2,y+.1,xx+cw+gap/2,y+h,name=f'gallery.{i}.divider')
  def build(self,p,planpath):
   self.start(p);layout=p['layout'];sections=p.get('sections',[])
   if layout=='title':
@@ -261,11 +308,16 @@ class Canvas:
   elif layout=='tree':self.tree(p,sections,x,y,w,h)
   elif layout in ('columns','timeline'):self.cols(sections,x,y,w,h,layout=='timeline')
   elif layout=='comparison':self.comparison(p,x,y,w,h)
+  elif layout=='gallery':self.gallery(p,sections,x,y,w,h,planpath)
   elif layout=='evidence':
    m=p['material'];mw=w*float(m.get('fraction',.39));gap=.38;caption=m.get('caption','');ch=measure(caption,mw,14,self.font)[1]+.10 if caption else 0
-   self.rect(x,y,mw,h-ch,self.t['soft'],name='material-region');self.img(asset(planpath,m['path']),x+.08,y+.08,mw-.16,h-ch-.16)
-   if caption:self.text(caption,x,y+h-ch+.06,mw,pt=14,c=self.t['muted'],name='material-caption')
-   self.rows(sections,x+mw+gap,y,w-mw-gap,h,'narrative')
+   mx=x+w-mw if p.get('material_side')=='right' else x
+   tx=x if p.get('material_side')=='right' else x+mw+gap
+   if self.treatment=='band':self.rect(mx,y,mw,h-ch,self.t['soft'],name='material-region')
+   elif self.treatment=='rule':self.line(mx,y,mx+mw,y,self.t['main'],1.1,name='material-rule')
+   self.img(asset(planpath,m['path']),mx+.08,y+.08,mw-.16,h-ch-.16)
+   if caption:self.text(caption,mx,y+h-ch+.06,mw,pt=14,c=self.t['muted'],name='material-caption')
+   self.rows(sections,tx,y,w-mw-gap,h,'narrative')
   elif layout=='composite':
    # top knowledge branch, lower independent synthesis with optional material. Content controls height.
    if len(sections)<2:raise ValueError('composite needs at least 2 sections')
@@ -284,9 +336,15 @@ def validate(plan):
    continue
   l=p['layout'];ss=p.get('sections',[])
   if l!='title' and l!='comparison' and not ss:raise ValueError(f'{p["id"]}: sections required')
+  if l=='gallery' and not all(sec.get('material') for sec in ss):raise ValueError('gallery requires sourced material in each panel; use evidence layout for asymmetric material/text')
   if l=='comparison':
    t=p['table'];n=len(t['headers']);
    if any(len(r)!=n for r in t['rows']):raise ValueError('table row length mismatch')
+  eligible=[p.get('lead',''),p.get('takeaway','')]
+  for sec in ss:
+   eligible.extend([sec.get('claim',''),sec.get('body',''),sec.get('example',''),*sec.get('items',[])])
+  for phrase in p.get('emphasis',[]):
+   if not any(phrase in t for t in eligible):raise ValueError(f'{p["id"]}: emphasis must be an exact visible source phrase: {phrase}')
   for s in ss:
    if not any(s.get(k) for k in ['claim','body','items','example']) and not p.get('overview'):raise ValueError(f'{p["id"]}: empty knowledge section {s["heading"]}')
 
@@ -364,7 +422,7 @@ def expected(p):
   return [''.join(t) if isinstance(t,list) else t for e in p.get('edits',[]) for t in e.get('paragraphs',[e.get('text','')]) if t]
  out=[p.get(k,'') for k in ['chapter','title','lead','source','takeaway','question','root']]
  for s in p.get('sections',[]):
-  out.extend(s.get(k,'') for k in ['heading','claim','body','example','source']);out.extend(s.get('items',[]))
+  out.extend(s.get(k,'') for k in ['heading','claim','body','example','source']);out.append(s.get('material',{}).get('caption',''));out.extend(s.get('items',[]))
  if p.get('material'):out.append(p['material'].get('caption',''))
  if p.get('table'):out+=p['table']['headers']+[a for row in p['table']['rows'] for a in row]
  return [a for a in out if a]
@@ -386,8 +444,7 @@ def render_powerpoint(path,d):
   try:
    r=subprocess.run(['powershell','-NoProfile','-ExecutionPolicy','Bypass','-File',str(sp),'-In',str(path),'-OutDir',str(raw)],capture_output=True,text=True,timeout=240)
    if r.returncode:raise RuntimeError('PowerPoint export failed: '+r.stderr.strip()[:300])
-   files=list(raw.iterdir())
-   files.sort(key=lambda p:int(m.group()) if (m:=re.search(r'\d+',p.stem)) else 0)
+   files=list(raw.iterdir());files.sort(key=lambda p:int(m.group()) if (m:=re.search(r'\d+',p.stem)) else 0)
    pages=[]
    for i,f in enumerate(files,1):
     dst=d/f'page-{i:02d}.png';shutil.move(str(f),str(dst));pages.append(dst)
@@ -410,16 +467,17 @@ def review(path,d,planpath=None,render=True):
   if not txt.strip():warnings.append(f'p{i}: no editable text')
  if render:
   for old in d.glob('page-*.png'):old.unlink()
-  if all(shutil.which(c) for c in ['libreoffice','pdftoppm']):
+  office=shutil.which('libreoffice') or shutil.which('soffice')
+  if office and shutil.which('pdftoppm'):
    with tempfile.TemporaryDirectory() as td:
-    res=subprocess.run(['libreoffice',f'-env:UserInstallation=file://{td}/lo','--headless','--convert-to','pdf','--outdir',str(d),str(path)],capture_output=True,text=True,timeout=180)
+    res=subprocess.run([office,f'-env:UserInstallation=file://{td}/lo','--headless','--convert-to','pdf','--outdir',str(d),str(path)],capture_output=True,text=True,timeout=180)
     pdf=d/(path.stem+'.pdf')
     if res.returncode or not pdf.exists():raise RuntimeError(res.stderr+' '+res.stdout)
    subprocess.run(['pdftoppm','-r','90','-png',str(pdf),str(d/'page')],check=True,timeout=180)
    pages=sorted(d.glob('page-*.png'),key=lambda p:int(p.stem.split('-')[-1]))
   elif sys.platform=='win32':
    pages=render_powerpoint(path,d)
-  else:raise RuntimeError('render needs libreoffice + pdftoppm (or PowerPoint on Windows)')
+  else:raise RuntimeError('LibreOffice/soffice or pdftoppm not available')
   if len(pages)!=len(prs.slides):issues.append('rendered page count mismatch')
   thumbw=480;thumbh=270;cols=3;rows=math.ceil(len(pages)/cols);mont=Image.new('RGB',(cols*(thumbw+16)+16,rows*(thumbh+38)+16),'#E8EAEC');draw=ImageDraw.Draw(mont)
   for i,p in enumerate(pages):

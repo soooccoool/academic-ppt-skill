@@ -1,0 +1,269 @@
+{
+  "version": 3,
+  "scenes": {
+    "academic": {
+      "theme": "scholar",
+      "alternatives": [
+        "ink",
+        "oriental"
+      ],
+      "priority": "观点、证据、限定与完整正文"
+    },
+    "teaching": {
+      "theme": "ink",
+      "alternatives": [
+        "oriental",
+        "warm"
+      ],
+      "priority": "层级笔记、解释例证、真实重点与教学进度"
+    },
+    "cultural": {
+      "theme": "oriental",
+      "alternatives": [
+        "ink",
+        "warm"
+      ],
+      "priority": "有依据的文化材料、图文对应、审美与知识容量"
+    },
+    "report": {
+      "theme": "scholar",
+      "alternatives": [
+        "warm",
+        "ink"
+      ],
+      "priority": "主要结论与支持材料、阅读顺序"
+    }
+  },
+  "relations": [
+    {
+      "id": "classification",
+      "aliases": [
+        "分类",
+        "总分",
+        "概念",
+        "层级"
+      ],
+      "layouts": [
+        "hierarchy",
+        "tree",
+        "columns"
+      ],
+      "treatments": [
+        "open",
+        "rule",
+        "band"
+      ],
+      "material": "仅有实际例证时配图",
+      "case": "casebook.md",
+      "avoid": "叠加等宽卡片；分类误用箭头",
+      "case_id": "comparison"
+    },
+    {
+      "id": "parallel",
+      "aliases": [
+        "并列",
+        "分项"
+      ],
+      "layouts": [
+        "columns",
+        "hierarchy",
+        "narrative"
+      ],
+      "treatments": [
+        "rule",
+        "open",
+        "band"
+      ],
+      "material": "同类可比材料",
+      "case": "casebook.md",
+      "avoid": "同级强弱失衡或强制等宽",
+      "case_id": "stages"
+    },
+    {
+      "id": "progression",
+      "aliases": [
+        "递进",
+        "步骤",
+        "过程"
+      ],
+      "layouts": [
+        "sequence",
+        "gallery",
+        "hierarchy",
+        "composite"
+      ],
+      "treatments": [
+        "rule",
+        "open"
+      ],
+      "material": "各阶段的真实材料",
+      "case": "casebook.md",
+      "avoid": "无真实顺序时使用箭头",
+      "case_id": "stages"
+    },
+    {
+      "id": "time",
+      "aliases": [
+        "时间",
+        "历史",
+        "时间轴"
+      ],
+      "layouts": [
+        "timeline",
+        "sequence",
+        "composite"
+      ],
+      "treatments": [
+        "open",
+        "rule"
+      ],
+      "material": "史料、日期、阶段图片",
+      "case": "casebook.md",
+      "avoid": "日期间距误导、只有年份",
+      "case_id": "stages"
+    },
+    {
+      "id": "comparison",
+      "aliases": [
+        "对照",
+        "比较",
+        "辨析"
+      ],
+      "layouts": [
+        "comparison",
+        "columns"
+      ],
+      "treatments": [
+        "rule",
+        "band",
+        "open"
+      ],
+      "material": "共享维度的表格或对应材料",
+      "case": "casebook.md",
+      "avoid": "细密全表、缺少共同维度",
+      "case_id": "comparison"
+    },
+    {
+      "id": "argument",
+      "aliases": [
+        "论证",
+        "综述",
+        "解释",
+        "定义"
+      ],
+      "layouts": [
+        "narrative",
+        "hierarchy",
+        "evidence"
+      ],
+      "treatments": [
+        "open",
+        "rule",
+        "band"
+      ],
+      "material": "引文、谱例、数据、案例",
+      "case": "casebook.md",
+      "avoid": "关键词代替论证；孤立作者姓名",
+      "case_id": "evidence"
+    },
+    {
+      "id": "evidence",
+      "aliases": [
+        "图文",
+        "证据",
+        "材料",
+        "案例"
+      ],
+      "layouts": [
+        "evidence",
+        "gallery",
+        "composite",
+        "narrative"
+      ],
+      "treatments": [
+        "open",
+        "rule"
+      ],
+      "material": "真实图、照片、谱例或表；注明出处",
+      "case": "casebook.md",
+      "avoid": "以生成图替代真实资料",
+      "case_id": "evidence"
+    },
+    {
+      "id": "synthesis",
+      "aliases": [
+        "综合",
+        "总结",
+        "归纳"
+      ],
+      "layouts": [
+        "composite",
+        "tree",
+        "hierarchy"
+      ],
+      "treatments": [
+        "open",
+        "band",
+        "rule"
+      ],
+      "material": "实质归纳才使用总结区",
+      "case": "casebook.md",
+      "avoid": "无意义循环箭头、飘带和卡片",
+      "case_id": "synthesis"
+    },
+    {
+      "id": "transition",
+      "aliases": [
+        "导入",
+        "过渡",
+        "封面",
+        "赏析"
+      ],
+      "layouts": [
+        "title",
+        "evidence",
+        "narrative"
+      ],
+      "treatments": [
+        "open",
+        "rule"
+      ],
+      "material": "真实照片或明确标注的手绘/文化意象",
+      "case": "casebook.md",
+      "avoid": "与正文突然换主题；装饰性编号",
+      "case_id": "hierarchy"
+    }
+  ],
+  "density": {
+    "high": {
+      "treatments": [
+        "open",
+        "rule",
+        "band"
+      ],
+      "guidance": "首先保证解释和依据；优先开放分栏、宽正文与局部强调，宽度不足调整或拆页"
+    },
+    "medium": {
+      "treatments": [
+        "rule",
+        "open",
+        "band"
+      ],
+      "guidance": "按主次和材料选择空间；浅底仅用于有明确语义的区域"
+    },
+    "low": {
+      "treatments": [
+        "open",
+        "rule",
+        "band"
+      ],
+      "guidance": "只在内容确实简短时留白，可突出真实图像，不稀释普通讲授"
+    }
+  },
+  "expressions": {
+    "modern": "现代学术/编辑式排版：全局字级、色彩角色、开放布局",
+    "oriental": "东方雅致：局部疏密非对称与淡彩，正文保留对比",
+    "handdrawn": "手绘图解/线描/人文手账；真实证据保持原始形态，示意注明，关系线按正交几何",
+    "documentary": "人文纪实和展陈式图文：保留真实照片、出处与近邻图注"
+  }
+}
