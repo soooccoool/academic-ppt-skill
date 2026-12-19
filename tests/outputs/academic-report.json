@@ -1,0 +1,11 @@
+{
+  "file": "D:\\ai\\skills\\design\\ppt\\.work\\final-check\\academic.pptx",
+  "sha256": "63c0917905f00b62634b89ac66ba8e875db7fad8bfe22957df9d4aa4b338644c",
+  "pages": 4,
+  "issues": [],
+  "warnings": [],
+  "rendered": true,
+  "technical_status": "pass",
+  "visual_review_required": true,
+  "limitations": "Text coverage and top-level geometry only; visual, source and actual classroom validation are separate."
+}

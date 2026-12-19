@@ -1,0 +1,11 @@
+{
+  "file": "D:\\ai\\skills\\design\\ppt\\.work\\final-check\\template.pptx",
+  "sha256": "ff38c246e422162f19cda0f0db0738de2119f40fb7569ad17404103a3c6babea",
+  "pages": 3,
+  "issues": [],
+  "warnings": [],
+  "rendered": true,
+  "technical_status": "pass",
+  "visual_review_required": true,
+  "limitations": "Text coverage and top-level geometry only; visual, source and actual classroom validation are separate."
+}

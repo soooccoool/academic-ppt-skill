@@ -1,0 +1,1492 @@
+{
+  "file": "resources/templates/demo-template.pptx",
+  "width": 13.333332239720034,
+  "height": 7.5,
+  "slides": [
+    {
+      "page": 1,
+      "slide_id": 256,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "cover-panel",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.0,
+            0.0,
+            4.35,
+            7.5
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 3,
+          "name": "cover-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.75,
+            1.95,
+            0.9,
+            0.08
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 4,
+          "name": "cover-title",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.75,
+            2.25,
+            3.2,
+            1.9
+          ],
+          "text": "学术汇报\n通用模板",
+          "runs": [
+            {
+              "text": "学术汇报",
+              "pt": 40.0,
+              "font": "Microsoft YaHei"
+            },
+            {
+              "text": "通用模板",
+              "pt": 40.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "cover-subtitle",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.77,
+            4.55,
+            3.1,
+            0.5
+          ],
+          "text": "开题 · 中期 · 答辩",
+          "runs": [
+            {
+              "text": "开题 · 中期 · 答辩",
+              "pt": 19.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "cover-note",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.75,
+            6.3,
+            3.15,
+            1.0
+          ],
+          "text": "模板说明：所有文字与形状均可编辑，按实际研究内容替换。",
+          "runs": [
+            {
+              "text": "模板说明：所有文字与形状均可编辑，按实际研究内容替换。",
+              "pt": 13.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "cover-heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            5.25,
+            2.05,
+            7.4,
+            0.7
+          ],
+          "text": "在标题处填写研究主题",
+          "runs": [
+            {
+              "text": "在标题处填写研究主题",
+              "pt": 34.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "cover-lead",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            5.27,
+            2.85,
+            7.2,
+            0.45
+          ],
+          "text": "副标题可填写研究范围、对象或汇报场合",
+          "runs": [
+            {
+              "text": "副标题可填写研究范围、对象或汇报场合",
+              "pt": 20.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "cover-line",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            5.27,
+            3.55,
+            7.1,
+            0.02
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 10,
+          "name": "cover-meta",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            5.27,
+            3.85,
+            6.6,
+            1.5
+          ],
+          "text": "汇报人：〔姓名〕\n指导教师：〔姓名〕\n学院：〔学院〕　2026 年 6 月",
+          "runs": [
+            {
+              "text": "汇报人：〔姓名〕",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            },
+            {
+              "text": "指导教师：〔姓名〕",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            },
+            {
+              "text": "学院：〔学院〕　2026 年 6 月",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "01",
+          "runs": [
+            {
+              "text": "01",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "slide_id": 257,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "toc-title",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.75,
+            0.55,
+            6.0,
+            0.75
+          ],
+          "text": "目录",
+          "runs": [
+            {
+              "text": "目录",
+              "pt": 32.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "toc-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.77,
+            1.35,
+            1.2,
+            0.07
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 4,
+          "name": "toc.card.1",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.75,
+            1.95,
+            5.75,
+            1.95
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 5,
+          "name": "toc.num.1",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.03,
+            2.23,
+            1.1,
+            0.7
+          ],
+          "text": "01",
+          "runs": [
+            {
+              "text": "01",
+              "pt": 34.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "toc.head.1",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            2.2,
+            2.28,
+            4.0,
+            0.5
+          ],
+          "text": "研究背景与问题",
+          "runs": [
+            {
+              "text": "研究背景与问题",
+              "pt": 24.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "toc.sub.1",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            2.2,
+            2.9,
+            4.05,
+            0.6
+          ],
+          "text": "交代研究对象与核心问题",
+          "runs": [
+            {
+              "text": "交代研究对象与核心问题",
+              "pt": 16.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "toc.card.2",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            6.85,
+            1.95,
+            5.75,
+            1.95
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 9,
+          "name": "toc.num.2",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            7.13,
+            2.23,
+            1.1,
+            0.7
+          ],
+          "text": "02",
+          "runs": [
+            {
+              "text": "02",
+              "pt": 34.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "toc.head.2",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            8.3,
+            2.28,
+            4.0,
+            0.5
+          ],
+          "text": "研究设计与方法",
+          "runs": [
+            {
+              "text": "研究设计与方法",
+              "pt": 24.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "toc.sub.2",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            8.3,
+            2.9,
+            4.05,
+            0.6
+          ],
+          "text": "说明材料、方法与分析框架",
+          "runs": [
+            {
+              "text": "说明材料、方法与分析框架",
+              "pt": 16.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "toc.card.3",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.75,
+            4.3,
+            5.75,
+            1.95
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 13,
+          "name": "toc.num.3",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.03,
+            4.58,
+            1.1,
+            0.7
+          ],
+          "text": "03",
+          "runs": [
+            {
+              "text": "03",
+              "pt": 34.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "toc.head.3",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            2.2,
+            4.63,
+            4.0,
+            0.5
+          ],
+          "text": "进展与计划",
+          "runs": [
+            {
+              "text": "进展与计划",
+              "pt": 24.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "toc.sub.3",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            2.2,
+            5.25,
+            4.05,
+            0.6
+          ],
+          "text": "呈现已有工作与后续安排",
+          "runs": [
+            {
+              "text": "呈现已有工作与后续安排",
+              "pt": 16.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "toc.card.4",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            6.85,
+            4.3,
+            5.75,
+            1.95
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 17,
+          "name": "toc.num.4",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            7.13,
+            4.58,
+            1.1,
+            0.7
+          ],
+          "text": "04",
+          "runs": [
+            {
+              "text": "04",
+              "pt": 34.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "toc.head.4",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            8.3,
+            4.63,
+            4.0,
+            0.5
+          ],
+          "text": "预期成果与讨论",
+          "runs": [
+            {
+              "text": "预期成果与讨论",
+              "pt": 24.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "toc.sub.4",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            8.3,
+            5.25,
+            4.05,
+            0.6
+          ],
+          "text": "说明预期贡献与可能限制",
+          "runs": [
+            {
+              "text": "说明预期贡献与可能限制",
+              "pt": 16.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "02",
+          "runs": [
+            {
+              "text": "02",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "slide_id": 258,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "section-bar",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.0,
+            0.0,
+            0.22,
+            7.5
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 3,
+          "name": "section-num",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.15,
+            1.75,
+            4.2,
+            2.1
+          ],
+          "text": "01",
+          "runs": [
+            {
+              "text": "01",
+              "pt": 110.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "section-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            1.22,
+            4.02,
+            1.5,
+            0.08
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 5,
+          "name": "section-title",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.22,
+            4.3,
+            9.5,
+            1.0
+          ],
+          "text": "研究背景与问题",
+          "runs": [
+            {
+              "text": "研究背景与问题",
+              "pt": 40.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "section-lead",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.24,
+            5.35,
+            9.6,
+            0.9
+          ],
+          "text": "在此处用一两句话说明本部分要回答的问题，以及它在整套汇报中的位置。",
+          "runs": [
+            {
+              "text": "在此处用一两句话说明本部分要回答的问题，以及它在整套汇报中的位置。",
+              "pt": 19.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "03",
+          "runs": [
+            {
+              "text": "03",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "slide_id": 259,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "content-title",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.7,
+            0.45,
+            9.0,
+            0.65
+          ],
+          "text": "主要研究内容",
+          "runs": [
+            {
+              "text": "主要研究内容",
+              "pt": 31.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "content-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.72,
+            1.18,
+            1.05,
+            0.07
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 4,
+          "name": "content-lead",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.72,
+            1.42,
+            11.9,
+            0.5
+          ],
+          "text": "在此写一句总述，说明本页三个部分之间的关系。",
+          "runs": [
+            {
+              "text": "在此写一句总述，说明本页三个部分之间的关系。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "col1.head-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            2.15,
+            3.75,
+            0.82
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 6,
+          "name": "col1.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.94,
+            2.36,
+            3.27,
+            0.45
+          ],
+          "text": "研究内容一",
+          "runs": [
+            {
+              "text": "研究内容一",
+              "pt": 22.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "col1.body-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            2.97,
+            3.75,
+            3.43
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 8,
+          "name": "col1.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.96,
+            3.23,
+            3.23,
+            2.95
+          ],
+          "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+          "runs": [
+            {
+              "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "col2.head-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.75,
+            2.15,
+            3.75,
+            0.82
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 10,
+          "name": "col2.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.99,
+            2.36,
+            3.27,
+            0.45
+          ],
+          "text": "研究内容二",
+          "runs": [
+            {
+              "text": "研究内容二",
+              "pt": 22.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "col2.body-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.75,
+            2.97,
+            3.75,
+            3.43
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 12,
+          "name": "col2.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            5.01,
+            3.23,
+            3.23,
+            2.95
+          ],
+          "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+          "runs": [
+            {
+              "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "col3.head-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            8.8,
+            2.15,
+            3.75,
+            0.82
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 14,
+          "name": "col3.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            9.04,
+            2.36,
+            3.27,
+            0.45
+          ],
+          "text": "研究内容三",
+          "runs": [
+            {
+              "text": "研究内容三",
+              "pt": 22.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "col3.body-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            8.8,
+            2.97,
+            3.75,
+            3.43
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 16,
+          "name": "col3.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            9.06,
+            3.23,
+            3.23,
+            2.95
+          ],
+          "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+          "runs": [
+            {
+              "text": "在此填写该部分的研究任务、对象与重点，保留完整说明与依据，不只列关键词。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "04",
+          "runs": [
+            {
+              "text": "04",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "slide_id": 260,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "issues-panel",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.75,
+            1.15,
+            2.75,
+            5.2
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 3,
+          "name": "issues-label",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            1.05,
+            2.85,
+            2.2,
+            1.6
+          ],
+          "text": "研究\n问题",
+          "runs": [
+            {
+              "text": "研究",
+              "pt": 36.0,
+              "font": "Microsoft YaHei"
+            },
+            {
+              "text": "问题",
+              "pt": 36.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "q1.num",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.05,
+            1.25,
+            0.75,
+            0.5
+          ],
+          "text": "01",
+          "runs": [
+            {
+              "text": "01",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "q1.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            1.22,
+            6.9,
+            0.5
+          ],
+          "text": "问题一",
+          "runs": [
+            {
+              "text": "问题一",
+              "pt": 23.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "q1.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            1.78,
+            7.4,
+            0.95
+          ],
+          "text": "在此填写第一个研究问题的完整表述，说明要考察的对象与范围。",
+          "runs": [
+            {
+              "text": "在此填写第一个研究问题的完整表述，说明要考察的对象与范围。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "q1.rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.05,
+            2.82,
+            7.95,
+            0.02
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 8,
+          "name": "q2.num",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.05,
+            3.03,
+            0.75,
+            0.5
+          ],
+          "text": "02",
+          "runs": [
+            {
+              "text": "02",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "q2.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            3.0,
+            6.9,
+            0.5
+          ],
+          "text": "问题二",
+          "runs": [
+            {
+              "text": "问题二",
+              "pt": 23.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "q2.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            3.56,
+            7.4,
+            0.95
+          ],
+          "text": "在此填写第二个研究问题的完整表述，说明要比较或分析的内容。",
+          "runs": [
+            {
+              "text": "在此填写第二个研究问题的完整表述，说明要比较或分析的内容。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "q2.rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.05,
+            4.6,
+            7.95,
+            0.02
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 12,
+          "name": "q3.num",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.05,
+            4.81,
+            0.75,
+            0.5
+          ],
+          "text": "03",
+          "runs": [
+            {
+              "text": "03",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "q3.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            4.78,
+            6.9,
+            0.5
+          ],
+          "text": "问题三",
+          "runs": [
+            {
+              "text": "问题三",
+              "pt": 23.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "q3.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.85,
+            5.34,
+            7.4,
+            0.95
+          ],
+          "text": "在此填写第三个研究问题的完整表述，说明各问题之间的联系。",
+          "runs": [
+            {
+              "text": "在此填写第三个研究问题的完整表述，说明各问题之间的联系。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "05",
+          "runs": [
+            {
+              "text": "05",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "slide_id": 261,
+      "shapes": [
+        {
+          "id": 2,
+          "name": "lead-banner",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            0.62,
+            11.93,
+            1.02
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 3,
+          "name": "lead-text",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.98,
+            0.86,
+            11.4,
+            0.6
+          ],
+          "text": "在此用一句话概括本页的核心判断或研究问题，再分栏展开论述。",
+          "runs": [
+            {
+              "text": "在此用一句话概括本页的核心判断或研究问题，再分栏展开论述。",
+              "pt": 22.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "dim1.label-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            1.95,
+            3.75,
+            0.62
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 5,
+          "name": "dim1.top-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            1.95,
+            3.75,
+            0.07
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 6,
+          "name": "dim1.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.92,
+            2.12,
+            3.31,
+            0.4
+          ],
+          "text": "维度一",
+          "runs": [
+            {
+              "text": "维度一",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "dim1.card",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            2.57,
+            3.75,
+            3.33
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 8,
+          "name": "dim1.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.94,
+            2.83,
+            3.27,
+            2.85
+          ],
+          "text": "在此填写该维度的主要观点、材料或例证。",
+          "runs": [
+            {
+              "text": "在此填写该维度的主要观点、材料或例证。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "dim2.label-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.75,
+            1.95,
+            3.75,
+            0.62
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 10,
+          "name": "dim2.top-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.75,
+            1.95,
+            3.75,
+            0.07
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 11,
+          "name": "dim2.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.97,
+            2.12,
+            3.31,
+            0.4
+          ],
+          "text": "维度二",
+          "runs": [
+            {
+              "text": "维度二",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "dim2.card",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            4.75,
+            2.57,
+            3.75,
+            3.33
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 13,
+          "name": "dim2.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            4.99,
+            2.83,
+            3.27,
+            2.85
+          ],
+          "text": "在此填写该维度的主要观点、材料或例证。",
+          "runs": [
+            {
+              "text": "在此填写该维度的主要观点、材料或例证。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "dim3.label-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            8.8,
+            1.95,
+            3.75,
+            0.62
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 15,
+          "name": "dim3.top-rule",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            8.8,
+            1.95,
+            3.75,
+            0.07
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 16,
+          "name": "dim3.heading",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            9.02,
+            2.12,
+            3.31,
+            0.4
+          ],
+          "text": "维度三",
+          "runs": [
+            {
+              "text": "维度三",
+              "pt": 21.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "dim3.card",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            8.8,
+            2.57,
+            3.75,
+            3.33
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 18,
+          "name": "dim3.body",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            9.04,
+            2.83,
+            3.27,
+            2.85
+          ],
+          "text": "在此填写该维度的主要观点、材料或例证。",
+          "runs": [
+            {
+              "text": "在此填写该维度的主要观点、材料或例证。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "takeaway-block",
+          "type": "AUTO_SHAPE (1)",
+          "box_in": [
+            0.7,
+            6.18,
+            11.93,
+            0.72
+          ],
+          "text": "",
+          "runs": []
+        },
+        {
+          "id": 20,
+          "name": "takeaway-text",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            0.95,
+            6.35,
+            11.4,
+            0.45
+          ],
+          "text": "小结：在此写出一句有实质内容的归纳；并非每页都需要。",
+          "runs": [
+            {
+              "text": "小结：在此写出一句有实质内容的归纳；并非每页都需要。",
+              "pt": 18.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "page-number",
+          "type": "TEXT_BOX (17)",
+          "box_in": [
+            12.1,
+            7.02,
+            0.55,
+            0.32
+          ],
+          "text": "06",
+          "runs": [
+            {
+              "text": "06",
+              "pt": 12.0,
+              "font": "Microsoft YaHei"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
