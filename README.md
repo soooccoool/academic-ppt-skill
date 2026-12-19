@@ -1,4 +1,4 @@
-# academic-presentation-skill · 学术 PPT 设计与可编辑 PPTX 生成 Skill
+# academic-ppt-skill · 学术 PPT 设计与可编辑 PPTX 生成 Skill
 
 面向中文学术答辩、开题汇报、学术会议与教学课件的 **PPT 设计 Skill：信息设计规范 + 可编辑 PPTX 生成引擎**。它不是“帮我把字变少”的商业风模板，而是要求在可读、美观的同时保留论证、解释和依据，并让生成结果可以继续在 PowerPoint / WPS 里编辑。
 

@@ -1,8 +1,8 @@
 ---
-name: academic-presentation-skill
+name: academic-ppt-skill
 description: PPT 设计与制作 Skill：面向中文学术答辩、开题汇报、学术会议、理论与专业教学课件的 PPT 信息设计及可编辑 PPTX 生成。适用于新建 PPT、模板继承、已有 PPT 修改、版式设计审查与范例学习；支持 10 种原生版式、模板原页编辑、文字容量测量与渲染验收，输出可在 PowerPoint / WPS 继续编辑的 PPTX。
 ---
-# academic-presentation-skill · 学术演示与教学课件设计 2.0.0
+# academic-ppt-skill · 学术 PPT 设计与可编辑 PPTX 生成 2.0.0
 
 ## 统一入口
 目标：看标题知主题，看布局知关系，看条目知重点，看正文得知识与依据，听讲解进一步理解。以美观、清晰、信息厚度和场景适配为共同目标。所有设计判断以 `design/system.md` 为唯一规范；`design/scenarios.md` 只补充场景差异，`design/quality.md` 规定验收。`resources/registry.json` 是统一资源索引；`engine/main.py` 是本包可运行的基线生成与检查入口。不得把包内示例内容当成新任务的事实来源。
