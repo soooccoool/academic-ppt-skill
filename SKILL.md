@@ -1,6 +1,6 @@
 ---
 name: academic-presentation-skill
-description: 面向中文学术答辩、学术会议、理论与专业教学课件的综合信息设计及可编辑PPTX制作。适用于新建、模板继承、已有PPT修改、设计审查及学习范例。以内容关系组织UI，分层条目保留完整解释，综合图文、知识图解、编辑排版与艺术构图，按真实渲染验收。
+description: PPT 设计与制作 Skill：面向中文学术答辩、开题汇报、学术会议、理论与专业教学课件的 PPT 信息设计及可编辑 PPTX 生成。适用于新建 PPT、模板继承、已有 PPT 修改、版式设计审查与范例学习；支持 10 种原生版式、模板原页编辑、文字容量测量与渲染验收，输出可在 PowerPoint / WPS 继续编辑的 PPTX。
 ---
 # academic-presentation-skill · 学术演示与教学课件设计 2.0.0
 

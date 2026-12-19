@@ -1,6 +1,6 @@
-# academic-presentation-skill · 学术演示与教学课件设计 Skill
+# academic-presentation-skill · 学术 PPT 设计与可编辑 PPTX 生成 Skill
 
-面向中文学术答辩、学术会议与理论/专业教学课件的**信息设计规范 + 可编辑 PPTX 生成引擎**。它不是“帮我把字变少”的商业风模板，而是要求在可读、美观的同时保留论证、解释和依据，并让生成结果可以继续在 PowerPoint / WPS 里编辑。
+面向中文学术答辩、开题汇报、学术会议与教学课件的 **PPT 设计 Skill：信息设计规范 + 可编辑 PPTX 生成引擎**。它不是“帮我把字变少”的商业风模板，而是要求在可读、美观的同时保留论证、解释和依据，并让生成结果可以继续在 PowerPoint / WPS 里编辑。
 
 本仓库是一个 Agent Skill：可被 Claude Code 等支持 Skills 的环境以 `SKILL.md` 为入口加载，也可以直接把 `engine/` 当命令行工具用。
 
